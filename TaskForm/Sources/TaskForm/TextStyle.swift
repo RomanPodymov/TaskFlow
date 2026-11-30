@@ -5,10 +5,23 @@
 //  Created by mac on 01.10.2026.
 //
 
+import CoreText
 import SwiftUI
 
-class TextStyle {
-    func h1(_ text: String) -> some View {
+public struct TextStyle {
+    private static let registerFonts: Void = {
+        for name in ["Commissioner-Bold", "Onest-Medium", "Onest-Regular"] {
+            if let url = Bundle.module.url(forResource: name, withExtension: "ttf") {
+                CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
+            }
+        }
+    }()
+
+    public init() {
+        _ = Self.registerFonts
+    }
+
+    public func h1(_ text: String) -> some View {
         let fontSize: CGFloat = 24.0
         let lineHeight: CGFloat = 28.0
         
@@ -17,7 +30,7 @@ class TextStyle {
             .lineSpacing(fontSize - lineHeight)
     }
     
-    func h2(_ text: String) -> some View {
+    public func h2(_ text: String) -> some View {
         let fontSize: CGFloat = 18.0
         let lineHeight: CGFloat = 22.0
         
@@ -26,7 +39,7 @@ class TextStyle {
             .lineSpacing(fontSize - lineHeight)
     }
     
-    func h3(_ text: String) -> some View {
+    public func h3(_ text: String) -> some View {
         let fontSize: CGFloat = 16.0
         let lineHeight: CGFloat = 20.0
         
@@ -35,7 +48,7 @@ class TextStyle {
             .lineSpacing(fontSize - lineHeight)
     }
     
-    func h4(_ text: String) -> some View {
+    public func h4(_ text: String) -> some View {
         let fontSize: CGFloat = 14.0
         let lineHeight: CGFloat = 16.0
         
@@ -44,7 +57,7 @@ class TextStyle {
             .lineSpacing(fontSize - lineHeight)
     }
     
-    func h5(_ text: String) -> some View {
+    public func h5(_ text: String) -> some View {
         let fontSize: CGFloat = 12.0
         let lineHeight: CGFloat = 14.0
         
@@ -53,7 +66,7 @@ class TextStyle {
             .lineSpacing(fontSize - lineHeight)
     }
     
-    func s1(_ text: String) -> some View {
+    public func s1(_ text: String) -> some View {
         let fontSize: CGFloat = 16.0
         let lineHeight: CGFloat = 20.0
 
@@ -63,7 +76,7 @@ class TextStyle {
             .lineSpacing(fontSize - lineHeight)
     }
     
-    func s2(_ text: String) -> some View {
+    public func s2(_ text: String) -> some View {
         let fontSize: CGFloat = 14.0
         let lineHeight: CGFloat = 18.0
         
@@ -72,7 +85,7 @@ class TextStyle {
             .lineSpacing(fontSize - lineHeight)
     }
     
-    func s3(_ text: String) -> some View {
+    public func s3(_ text: String) -> some View {
         let fontSize: CGFloat = 12.0
         let lineHeight: CGFloat = 14.0
         
@@ -81,7 +94,7 @@ class TextStyle {
             .lineSpacing(fontSize - lineHeight)
     }
     
-    func p1(_ text: String) -> some View {
+    public func p1(_ text: String) -> some View {
         let fontSize: CGFloat = 14.0
         let lineHeight: CGFloat = 22.0
         
@@ -90,7 +103,7 @@ class TextStyle {
             .lineSpacing(fontSize - lineHeight)
     }
     
-    func p2(_ text: String) -> some View {
+    public func p2(_ text: String) -> some View {
         let fontSize: CGFloat = 12.0
         let lineHeight: CGFloat = 16.0
         

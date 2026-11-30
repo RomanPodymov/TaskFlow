@@ -7,14 +7,24 @@
 
 import SwiftUI
 
-struct IconModel {
+public struct IconModel {
+    public init(color: String, iconName: String) {
+        self.color = color
+        self.iconName = iconName
+    }
+
     let color: String
     let iconName: String
 }
 
-struct DropdownCellModel {
+public struct DropdownCellModel {
+    public init(icon: IconModel?, text: String) {
+        self.icon = icon
+        self.text = text
+    }
+
     let icon: IconModel?
-    let text: String
+    public let text: String
 }
 
 struct MenuView: View {
@@ -27,10 +37,10 @@ struct MenuView: View {
         HStack {
             HStack {
                 if pickerData.icon != nil {
-                    Image(pickerData.icon?.iconName ?? "placeholder")
+                    Image(pickerData.icon?.iconName ?? "placeholder", bundle: .module)
                         .resizable()
                         .frame(width: 16.0, height: 16.0)
-                        .foregroundStyle(Color(pickerData.icon?.color ?? "GreyMorning"))
+                        .foregroundStyle(Color(pickerData.icon?.color ?? "GreyMorning", bundle: .module))
                 }
                 
                 text.p1(pickerData.text)
@@ -41,12 +51,12 @@ struct MenuView: View {
             
             ZStack {
                 RoundedRectangle(cornerRadius: 4.0)
-                    .foregroundStyle(Color(isOn ? "PrimaryDayEarly" : "PrimaryMorning"))
+                    .foregroundStyle(Color(isOn ? "PrimaryDayEarly" : "PrimaryMorning", bundle: .module))
                     .frame(width: 24.0, height: 24.0)
                 
-                Image("arrowDown")
+                Image("arrowDown", bundle: .module)
                     .resizable()
-                    .foregroundStyle(Color("PrimaryDay"))
+                    .foregroundStyle(Color("PrimaryDay", bundle: .module))
                     .frame(width: 14.0, height: 14.0)
                     .rotationEffect(.degrees(isOn ? 180.0 : 0))
                     .animation(.spring, value: isOn)
@@ -57,7 +67,7 @@ struct MenuView: View {
         .overlay(
             RoundedRectangle(cornerRadius: 8.0)
                 .stroke()
-                .foregroundStyle(Color(isOn ? "PrimaryDay" : "GreyMorning"))
+                .foregroundStyle(Color(isOn ? "PrimaryDay" : "GreyMorning", bundle: .module))
         )
         
         .onTapGesture {
@@ -79,14 +89,14 @@ struct CellView: View {
     var body: some View {
         HStack {
             if data.icon != nil {
-                Image(data.icon?.iconName ?? "placeholder")
+                Image(data.icon?.iconName ?? "placeholder", bundle: .module)
                     .resizable()
                     .frame(width: 16.0, height: 16.0)
-                    .foregroundStyle(Color(isTapped ? "PrimaryDay" : data.icon?.color ?? "GreyMorning"))
+                    .foregroundStyle(Color(isTapped ? "PrimaryDay" : data.icon?.color ?? "GreyMorning", bundle: .module))
             }
                 
                 text.s3(data.text)
-                    .foregroundStyle(Color(isTapped ? "PrimaryDay" : "GreyNight"))
+                    .foregroundStyle(Color(isTapped ? "PrimaryDay" : "GreyNight", bundle: .module))
                 
                 Spacer()
         }
@@ -94,7 +104,7 @@ struct CellView: View {
         .frame(width: width, height: 40.0)
         .background(
             Rectangle()
-                .foregroundStyle(Color(isTapped ? "PrimaryMorning" : "GreyShine"))
+                .foregroundStyle(Color(isTapped ? "PrimaryMorning" : "GreyShine", bundle: .module))
         )
         
         .onTapGesture {
@@ -125,9 +135,9 @@ struct DropdownListView: View {
             .overlay(
                 RoundedRectangle(cornerRadius: 8.0)
                     .stroke()
-                    .foregroundStyle(Color("GreyMorning"))
+                    .foregroundStyle(Color("GreyMorning", bundle: .module))
             )
-            .background(Color("GreyShine"))
+            .background(Color("GreyShine", bundle: .module))
         } else {
             VStack(alignment: .leading, spacing: 0) {
                 ForEach(0..<arrayOfData.count, id: \.self) { data in
@@ -138,21 +148,28 @@ struct DropdownListView: View {
             .overlay(
                 RoundedRectangle(cornerRadius: 8.0)
                     .stroke()
-                    .foregroundStyle(Color("GreyMorning"))
+                    .foregroundStyle(Color("GreyMorning", bundle: .module))
             )
-            .background(Color("GreyShine"))
+            .background(Color("GreyShine", bundle: .module))
         }
     }
 }
 
-struct DropdownView: View {
+public struct DropdownView: View {
     let arrayOfData: [DropdownCellModel]
     @State var pickerData: DropdownCellModel
     @State var isOn: Bool = false
     @State var width: CGFloat
     let isOnTop: Bool
     
-    var body: some View {
+    public init(arrayOfData: [DropdownCellModel], pickerData: DropdownCellModel, width: CGFloat, isOnTop: Bool) {
+        self.arrayOfData = arrayOfData
+        self._pickerData = State(initialValue: pickerData)
+        self._width = State(initialValue: width)
+        self.isOnTop = isOnTop
+    }
+
+    public var body: some View {
             MenuView(pickerData: pickerData, width: $width, isOn: $isOn)
             .overlay(alignment: isOnTop ? .bottom : .top) {
                     if isOn {

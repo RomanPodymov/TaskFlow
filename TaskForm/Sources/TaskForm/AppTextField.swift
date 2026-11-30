@@ -42,16 +42,16 @@ struct AppTextField: View {
             ZStack {
                 HStack(spacing: 12.0) {
                     if icon != nil {
-                        Image(icon ?? "placeholder")
+                        Image(icon ?? "placeholder", bundle: .module)
                             .resizable()
-                            .foregroundStyle(Color("GreyNight"))
+                            .foregroundStyle(Color("GreyNight", bundle: .module))
                             .frame(width: 24.0, height: 24.0)
                             .scaledToFit()
                     }
                     
                     Text(title)
                         .font(Font.custom("Onest-Regular", size: 12.0))
-                        .foregroundStyle(Color("GreyDay"))
+                        .foregroundStyle(Color("GreyDay", bundle: .module))
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.bottom, definePadding(label: label, focused: isFocused))
                 }
@@ -59,7 +59,7 @@ struct AppTextField: View {
                 
                 RoundedRectangle(cornerRadius: 12.0)
                     .stroke()
-                    .foregroundStyle(Color(isFocused ? "PrimaryDay" : "GreyMorning"))
+                    .foregroundStyle(Color(isFocused ? "PrimaryDay" : "GreyMorning", bundle: .module))
             }
         )
         .animation(.spring(), value: isFocused)

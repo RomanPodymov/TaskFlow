@@ -7,18 +7,23 @@
 
 import SwiftUI
 
-struct AddTaskViewModel {
+public struct AddTaskViewModel {
+    public init(segmentsData: [SegmentModel], arrayOfDropdownData: [DropdownCellModel]) {
+        self.segmentsData = segmentsData
+        self.arrayOfDropdownData = arrayOfDropdownData
+    }
+
     let segmentsData: [SegmentModel]
     let arrayOfDropdownData: [DropdownCellModel]
 }
 
-struct AddTaskView: View {
+public struct AddTaskView: View {
     let text = TextStyle()
     let data: AddTaskViewModel
     @State var isOn: Bool = false
     @State var label: String = ""
     
-    @State var controlData = SegmentModel(value: "за 15 минут")
+    @State private var controlData: SegmentModel
     @State var pickerData = DropdownCellModel(
         icon: IconModel(color: "GreyMorning", iconName: "flag"),
         text: "Нет приоритета"
@@ -26,7 +31,13 @@ struct AddTaskView: View {
     
     @Binding var isShowingSheet: Bool
     
-    var body: some View {
+    public init(data: AddTaskViewModel = .standard, isShowingSheet: Binding<Bool>) {
+        self.data = data
+        self._isShowingSheet = isShowingSheet
+        self._controlData = State(initialValue: data.segmentsData.first ?? SegmentModel(value: ""))
+    }
+
+    public var body: some View {
         VStack {
             HStack {
                 text.h1("Новая задача")
@@ -59,9 +70,9 @@ struct AddTaskView: View {
             
             VStack {
                 HStack(spacing: 6.0) {
-                    Image("clock")
+                    Image("clock", bundle: .module)
                         .resizable()
-                        .foregroundStyle(Color("GreyNight"))
+                        .foregroundStyle(Color("GreyNight", bundle: .module))
                         .frame(width: 18.0, height: 18.0)
                     
                     text.s2("Указать время")
@@ -83,9 +94,9 @@ struct AddTaskView: View {
             
             VStack(spacing: 16.0) {
                 HStack(spacing: 6.0) {
-                    Image("notifications")
+                    Image("notifications", bundle: .module)
                         .resizable()
-                        .foregroundStyle(Color("GreyNight"))
+                        .foregroundStyle(Color("GreyNight", bundle: .module))
                         .frame(width: 18.0, height: 18.0)
                     
                     text.s2("Напомнить")
@@ -136,41 +147,29 @@ struct AddTaskView: View {
             bottomLeadingRadius: 0,
             bottomTrailingRadius: 0,
             topTrailingRadius: 12.0)
-            .foregroundStyle(Color("GreyShine"))
+            .foregroundStyle(Color("GreyShine", bundle: .module))
         )
     }
 }
 
+public extension AddTaskViewModel {
+    static var standard: Self {
+        Self(
+            segmentsData: [
+                SegmentModel(value: "за 15 минут"),
+                SegmentModel(value: "за 30 минут"),
+                SegmentModel(value: "за 60 минут")
+            ],
+            arrayOfDropdownData: [
+                DropdownCellModel(icon: IconModel(color: "RedDay", iconName: "flag"), text: "Высокий"),
+                DropdownCellModel(icon: IconModel(color: "YellowDay", iconName: "flag"), text: "Средний"),
+                DropdownCellModel(icon: IconModel(color: "GreenDay", iconName: "flag"), text: "Низкий"),
+                DropdownCellModel(icon: IconModel(color: "GreyMorning", iconName: "flag"), text: "Нет приоритета")
+            ]
+        )
+    }
+}
 
 #Preview {
-    @State var isShowingSheet: Bool = true
-    
-    AddTaskView(data: AddTaskViewModel(
-        segmentsData: [
-            SegmentModel(value: "за 15 минут"),
-            SegmentModel(value: "за 30 минут"),
-            SegmentModel(value: "за 60 минут")
-        ], arrayOfDropdownData: [
-            DropdownCellModel(
-                icon: IconModel(color: "RedDay", iconName: "flag"),
-                text: "Высокий"
-            ),
-            
-            DropdownCellModel(
-                icon: IconModel(color: "YellowDay", iconName: "flag"),
-                text: "Средний"
-            ),
-            
-            DropdownCellModel(
-                icon: IconModel(color: "GreenDay", iconName: "flag"),
-                text: "Низкий"
-            ),
-            
-            DropdownCellModel(
-                icon: IconModel(color: "GreyMorning", iconName: "flag"),
-                text: "Нет приоритета"
-            )
-        ]
-    ), isShowingSheet: $isShowingSheet
-)
+    AddTaskView(isShowingSheet: .constant(true))
 }

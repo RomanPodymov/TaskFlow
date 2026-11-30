@@ -22,15 +22,15 @@ struct ExampleView: View {
     }
 }
 
-struct AppButton: ButtonStyle {
-    enum ButtonAppearance {
+public struct AppButton: ButtonStyle {
+    public enum ButtonAppearance {
         case standard
         case destructive
     }
     
     let appearance: ButtonAppearance
     
-    enum ButtonVariant {
+    public enum ButtonVariant {
         case primary
         case secondary
     }
@@ -42,7 +42,15 @@ struct AppButton: ButtonStyle {
     @Environment(\.isEnabled) var isEnabled
     let image: String?
     
-    func makeBody(configuration: Configuration) -> some View {
+    public init(appearance: ButtonAppearance, variant: ButtonVariant, iconOnly: Bool, width: CGFloat?, image: String?) {
+        self.appearance = appearance
+        self.variant = variant
+        self.iconOnly = iconOnly
+        self.width = width
+        self.image = image
+    }
+
+    public func makeBody(configuration: Configuration) -> some View {
         switch iconOnly {
         case false:
             configuration.label
@@ -66,7 +74,7 @@ struct AppButton: ButtonStyle {
                 .scaleEffect(configuration.isPressed ? 0.82 : 1.0)
                 .animation(.spring, value: configuration.isPressed)
         case true:
-            Image(image ?? "placeholder")
+            Image(image ?? "placeholder", bundle: .module)
                 .resizable()
                 .foregroundStyle(defineFGColor(
                     appearance: appearance,
@@ -98,21 +106,21 @@ struct AppButton: ButtonStyle {
     -> Color {
         switch (appearance, variant, isEnabled) {
         case (.standard, .primary, true):
-            return isPressed ? Color("PrimaryDayLate") : Color("PrimaryDay")
+            return isPressed ? Color("PrimaryDayLate", bundle: .module) : Color("PrimaryDay", bundle: .module)
         case (.standard, .primary, false):
-            return Color("GreyMorningEarly")
+            return Color("GreyMorningEarly", bundle: .module)
         case (.destructive, .primary, true):
-            return isPressed ? Color("RedEvening") : Color("RedDay")
+            return isPressed ? Color("RedEvening", bundle: .module) : Color("RedDay", bundle: .module)
         case (.destructive, .primary, false):
-            return Color("GreyMorningEarly")
+            return Color("GreyMorningEarly", bundle: .module)
         case (.standard, .secondary, true):
-            return isPressed ? Color("PrimaryDayEarly") : Color("PrimaryMorning")
+            return isPressed ? Color("PrimaryDayEarly", bundle: .module) : Color("PrimaryMorning", bundle: .module)
         case (.standard, .secondary, false):
-            return Color("GreyMorningEarly")
+            return Color("GreyMorningEarly", bundle: .module)
         case (.destructive, .secondary, true):
-            return isPressed ? Color("RedMorning") : Color("RedMorningEarly")
+            return isPressed ? Color("RedMorning", bundle: .module) : Color("RedMorningEarly", bundle: .module)
         case (.destructive, .secondary, false):
-            return Color("GreyMorningEarly")
+            return Color("GreyMorningEarly", bundle: .module)
         }
     }
     
@@ -124,21 +132,21 @@ struct AppButton: ButtonStyle {
     -> Color {
         switch (appearance, variant, isEnabled) {
         case (.standard, .primary, true):
-            return Color("GreyShine")
+            return Color("GreyShine", bundle: .module)
         case (.standard, .primary, false):
-            return Color("GreyShine")
+            return Color("GreyShine", bundle: .module)
         case (.destructive, .primary, true):
-            return Color("GreyShine")
+            return Color("GreyShine", bundle: .module)
         case (.destructive, .primary, false):
-            return Color("GreyShine")
+            return Color("GreyShine", bundle: .module)
         case (.standard, .secondary, true):
-            return Color("PrimaryDay")
+            return Color("PrimaryDay", bundle: .module)
         case (.standard, .secondary, false):
-            return Color("GreyShine")
+            return Color("GreyShine", bundle: .module)
         case (.destructive, .secondary, true):
-            return Color("RedDay")
+            return Color("RedDay", bundle: .module)
         case (.destructive, .secondary, false):
-            return Color("GreyShine")
+            return Color("GreyShine", bundle: .module)
         }
     }
 }

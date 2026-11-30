@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import TaskForm
 
 struct TaskListView: View {
     let text = TextStyle()
@@ -68,34 +69,7 @@ struct TaskListView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .foregroundStyle(Color("GreyNight").opacity(isShowingSheet ? 0.2 : 0))
             
-                AddTaskView(data: AddTaskViewModel(
-                    segmentsData: [
-                        SegmentModel(value: "за 15 минут"),
-                        SegmentModel(value: "за 30 минут"),
-                        SegmentModel(value: "за 60 минут")
-                    ], arrayOfDropdownData: [
-                        DropdownCellModel(
-                            icon: IconModel(color: "RedDay", iconName: "flag"),
-                            text: "Высокий"
-                        ),
-                        
-                        DropdownCellModel(
-                            icon: IconModel(color: "YellowDay", iconName: "flag"),
-                            text: "Средний"
-                        ),
-                        
-                        DropdownCellModel(
-                            icon: IconModel(color: "GreenDay", iconName: "flag"),
-                            text: "Низкий"
-                        ),
-                        
-                        DropdownCellModel(
-                            icon: IconModel(color: "GreyMorning", iconName: "flag"),
-                            text: "Нет приоритета"
-                        )
-                    ]
-                ), isShowingSheet: $isShowingSheet
-                )
+            AddTaskView(isShowingSheet: $isShowingSheet)
                 .offset(y: isShowingSheet ? 0 : 1000.0)
         }
     }

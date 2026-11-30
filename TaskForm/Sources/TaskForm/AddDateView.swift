@@ -15,11 +15,11 @@ struct AddDateView: View {
     
     var body: some View {
         HStack(spacing: 6.0) {
-            Image("CalendarDay")
+            Image("CalendarDay", bundle: .module)
                 .resizable()
                 .frame(width: 18.0, height: 18.0)
                 .scaledToFit()
-                .foregroundStyle(Color("GreyNight"))
+                .foregroundStyle(Color("GreyNight", bundle: .module))
                 
                 
             text.s2("Дата")
@@ -52,16 +52,16 @@ struct CalendarInputView: View {
             
             Spacer()
             
-            Image("arrowDown")
+            Image("arrowDown", bundle: .module)
                 .resizable()
                 .frame(width: 14.0, height: 14.0)
-                .foregroundStyle(Color("PrimaryDay"))
+                .foregroundStyle(Color("PrimaryDay", bundle: .module))
                 .frame(width: 24.0, height: 24.0)
                 .rotationEffect(.degrees(isOn ? 180.0 : 0))
                 .animation(.spring, value: isOn)
                 .background(
                     RoundedRectangle(cornerRadius: 4.0)
-                        .foregroundStyle(isOn ? Color("PrimaryDayEarly") : Color("PrimaryMorning"))
+                        .foregroundStyle(isOn ? Color("PrimaryDayEarly", bundle: .module) : Color("PrimaryMorning", bundle: .module))
                 )
         }
         .padding(.horizontal, 8.0)
@@ -69,7 +69,7 @@ struct CalendarInputView: View {
         .background(
             RoundedRectangle(cornerRadius: 8.0)
                 .stroke()
-                .foregroundStyle(isOn ? Color("PrimaryDay") : Color("GreyMorning"))
+                .foregroundStyle(isOn ? Color("PrimaryDay", bundle: .module) : Color("GreyMorning", bundle: .module))
         )
         .onTapGesture {
             isOn.toggle()
@@ -119,7 +119,7 @@ struct CalendarView: View {
                 HStack {
                     ForEach(daysOfWeek, id: \.self) { day in
                         text.p2(day)
-                            .foregroundStyle(Color("GreyDay"))
+                            .foregroundStyle(Color("GreyDay", bundle: .module))
                             .frame(maxWidth: .infinity)
                     }
                 }
@@ -132,9 +132,9 @@ struct CalendarView: View {
         .overlay(
             RoundedRectangle(cornerRadius: 8.0)
                 .stroke()
-                .foregroundStyle(Color("GreyMorning"))
+                .foregroundStyle(Color("GreyMorning", bundle: .module))
         )
-        .background(Color("GreyShine"))
+        .background(Color("GreyShine", bundle: .module))
     }
     
     private func chevronButtonAction(adding: Bool) {
@@ -152,11 +152,11 @@ struct calendarChevronButton: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         ZStack {
             RoundedRectangle(cornerRadius: 4.0)
-                .foregroundStyle(configuration.isPressed ? Color("PrimaryDayEarly") : Color("PrimaryMorning"))
+                .foregroundStyle(configuration.isPressed ? Color("PrimaryDayEarly", bundle: .module) : Color("PrimaryMorning", bundle: .module))
             
-            Image(image ?? "placeholder")
+            Image(image ?? "placeholder", bundle: .module)
                 .resizable()
-                .foregroundStyle(Color("PrimaryDay"))
+                .foregroundStyle(Color("PrimaryDay", bundle: .module))
                 .frame(width: 16.0, height: 16.0)
                 .scaledToFit()
         }

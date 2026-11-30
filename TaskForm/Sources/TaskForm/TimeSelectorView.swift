@@ -62,11 +62,11 @@ struct TimeSelectorSubView: View {
                 VStack(spacing: 4.0) {
                     Circle()
                         .frame(width: 3.0, height: 3.0)
-                        .foregroundStyle(Color("GreyDay"))
+                        .foregroundStyle(Color("GreyDay", bundle: .module))
                     
                     Circle()
                         .frame(width: 3.0, height: 3.0)
-                        .foregroundStyle(Color("GreyDay"))
+                        .foregroundStyle(Color("GreyDay", bundle: .module))
                 }
                 
                 DropdownView(

@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		046EF90030906DB500645C42 /* TaskForm in Frameworks */ = {isa = PBXBuildFile; productRef = 046EF90230906DB500645C42 /* TaskForm */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		046EF698306C1B9700645C42 /* TaskFlow.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TaskFlow.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -36,6 +40,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				046EF90030906DB500645C42 /* TaskForm in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -78,6 +83,7 @@
 			);
 			name = TaskFlow;
 			packageProductDependencies = (
+				046EF90230906DB500645C42 /* TaskForm */,
 			);
 			productName = TaskFlow;
 			productReference = 046EF698306C1B9700645C42 /* TaskFlow.app */;
@@ -107,6 +113,9 @@
 			);
 			mainGroup = 046EF68F306C1B9700645C42;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				046EF90130906DB500645C42 /* XCLocalSwiftPackageReference "TaskForm" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 046EF699306C1B9700645C42 /* Products */;
 			projectDirPath = "";
@@ -345,6 +354,19 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+/* Begin XCLocalSwiftPackageReference section */
+		046EF90130906DB500645C42 /* XCLocalSwiftPackageReference "TaskForm" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = TaskForm;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		046EF90230906DB500645C42 /* TaskForm */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TaskForm;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 046EF690306C1B9700645C42 /* Project object */;
 }

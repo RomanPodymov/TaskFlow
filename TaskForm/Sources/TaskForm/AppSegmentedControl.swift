@@ -8,8 +8,12 @@
 import SwiftUI
 
 
-struct SegmentModel: Hashable {
-    let value: String
+public struct SegmentModel: Hashable {
+    public init(value: String) {
+        self.value = value
+    }
+
+    public let value: String
 }
 
 struct SegmentView: View {
@@ -30,16 +34,16 @@ struct SegmentView: View {
             if controlData == segmentModel {
                 RoundedRectangle(cornerRadius: 8.0)
                     .stroke()
-                    .foregroundStyle(Color("PrimaryDay"))
+                    .foregroundStyle(Color("PrimaryDay", bundle: .module))
                     .frame(maxWidth: .infinity)
                     .background(
                         RoundedRectangle(cornerRadius: 8.0)
-                            .foregroundStyle(Color("GreyShine"))
+                            .foregroundStyle(Color("GreyShine", bundle: .module))
                     )
             }
             
             text.s2(segmentModel.value)
-                .foregroundStyle(Color(textColor))
+                .foregroundStyle(Color(textColor, bundle: .module))
                 .frame(height: 44.0)
                 .frame(maxWidth: .infinity)
             }
@@ -50,16 +54,22 @@ struct SegmentView: View {
     }
 }
 
-struct SegmentedControlView: View {
+public struct SegmentedControlView: View {
     @Binding var controlData: SegmentModel
     let segmentsData: [SegmentModel]
     let width: CGFloat
     
-    var body: some View {
+    public init(controlData: Binding<SegmentModel>, segmentsData: [SegmentModel], width: CGFloat) {
+        self._controlData = controlData
+        self.segmentsData = segmentsData
+        self.width = width
+    }
+
+    public var body: some View {
         ZStack {
                 RoundedRectangle(cornerRadius: 8.0)
                     .stroke()
-                    .foregroundStyle(Color("GreyMorning"))
+                    .foregroundStyle(Color("GreyMorning", bundle: .module))
                 
                 HStack(spacing: 0) {
                     ForEach(segmentsData, id: \.self) { segment in

@@ -19,11 +19,13 @@ struct AppToggleView: View {
     }
 }
 
-struct AppToggle: ToggleStyle {
+public struct AppToggle: ToggleStyle {
     @Environment(\.isEnabled) var isEnabled
     @State private var position: CGFloat = -12.0
     
-    func makeBody(configuration: Configuration) -> some View {
+    public init() {}
+
+    public func makeBody(configuration: Configuration) -> some View {
         ZStack {
             RoundedRectangle(cornerRadius: 32.0)
                 .frame(width: 60.0, height: 36.0)
@@ -32,7 +34,7 @@ struct AppToggle: ToggleStyle {
             
             Circle()
                 .frame(width: 28.0, height: 28.0)
-                .foregroundStyle(isEnabled ? Color("GreyShine") : Color("GreyMorning"))
+                .foregroundStyle(isEnabled ? Color("GreyShine", bundle: .module) : Color("GreyMorning", bundle: .module))
                 .offset(x: position)
         }
         .onTapGesture {
@@ -52,9 +54,9 @@ struct AppToggle: ToggleStyle {
     
     private func defineBGColor(isOn: Bool) -> Color {
         if isOn {
-            return Color("PrimaryDay")
+            return Color("PrimaryDay", bundle: .module)
         } else {
-            return Color("GreyMorningEarly")
+            return Color("GreyMorningEarly", bundle: .module)
         }
     }
 }
